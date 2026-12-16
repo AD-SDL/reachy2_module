@@ -12,7 +12,6 @@ class CameraServicer(camera_pb2_grpc.CameraServiceServicer):
         self.camera_address = camera_address
 
     def StreamFrames(self, request, context):
-        device_idx = request.device_index
         quality = request.jpeg_quality if 1 <= request.jpeg_quality <= 100 else 80
 
         cap = cv2.VideoCapture(self.camera_address)
