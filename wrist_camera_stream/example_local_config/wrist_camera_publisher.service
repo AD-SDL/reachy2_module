@@ -1,0 +1,12 @@
+[Unit]
+Description=Run the Wrist Camera Publisher on startup
+After=network.target
+
+[Service]
+WorkingDirectory=/home/bedrock/workspace/grpc_camera_publisher/
+ExecStart=/home/bedrock/workspace/grpc_camera_publisher/start_script.sh
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
+
