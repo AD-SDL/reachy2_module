@@ -47,3 +47,8 @@ and follow your hands 1:1. Where you stand does not matter, only the relative po
 hands. Press Y or X to rest your arms, then Y again to continue.
 
 Further controls and information can be found in the repo readme: https://github.com/AD-SDL/reachy2_quest_teleop
+
+
+# Wrist Camera
+
+The `wrist_camera_stream` folder contains code and instructions for adding a wrist camera stream to the reachy2. This is currently only supported by the AD-SDL fork of the reachy2_quest_teleop repository: https://github.com/AD-SDL/reachy2_quest_teleop
