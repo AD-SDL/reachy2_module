@@ -57,19 +57,27 @@ ls -l /dev/wrist_cam_1
 
 [wrist_camera_publisher.service](example_local_config/wrist_camera_publisher.service) runs `start_script.sh` at boot and restarts it if it fails.
 
-1. Edit the paths for your machine. Both the service file and `start_script.sh` assume the repo is at `/home/bedrock/workspace/grpc_camera_publisher`. Update:
+1. Edit the paths for your machine. Both the service file and `start_script.sh` assume the repo is at `/home/bedrock/workspace/reachy2_module`. Update:
    - `WorkingDirectory` and `ExecStart` in `wrist_camera_publisher.service`
    - the `cd` path in `start_script.sh`
 
    The unit has no `User=` line, so it runs as root. Add `User=<your-user>` under `[Service]` if you want it to run as a regular user.
+2. Create a virtual environment within `reachy2_module/wrist_camera_stream` and install appropriate dependencies:
 
-2. Make sure the start script is executable:
+   ```bash
+   cd wrist_camera_stream
+   python -m venv .venv
+   source .venv/bin/activate
+   pip install .
+   ```
+
+3. Make sure the start script is executable:
 
    ```bash
    chmod +x start_script.sh
    ```
 
-3. Install, enable, and start the service:
+4. Install, enable, and start the service:
 
    ```bash
    sudo cp example_local_config/wrist_camera_publisher.service /etc/systemd/system/
@@ -77,7 +85,7 @@ ls -l /dev/wrist_cam_1
    sudo systemctl enable --now wrist_camera_publisher.service
    ```
 
-4. Check that it is running and view the logs:
+5. Check that it is running and view the logs:
 
    ```bash
    systemctl status wrist_camera_publisher.service
@@ -88,10 +96,10 @@ After you edit the unit file, run `sudo cp` and `sudo systemctl daemon-reload` a
 
 ## Viewing the stream
 
-`demo_client.py` connects to a publisher, decodes the frames, and shows them in an OpenCV window. Press `q` to quit. The server address is hard-coded in `run()`; edit it to point at your publisher.
+`demo_client.py` connects to a publisher, decodes the frames, and shows them in an OpenCV window. Press `q` to quit. Use `--server` to choose the publisher (default `reachy2.cels.anl.gov:50052`).
 
 ```bash
-python demo_client.py
+python demo_client.py --server <host>:50052
 ```
 
 ## API
